@@ -1,0 +1,33 @@
+@using TPFIGUS.Models
+
+@{
+    ViewData["Title"] = "Figuritas Repetidas";
+    List<Figurita> repetidas = ViewBag.Repetidas;
+}
+
+<h1>Figuritas Repetidas</h1>
+
+<div class="contenedorFiguritas">
+
+@foreach(Figurita f in repetidas)
+{
+    <div class="figurita">
+
+        <img src="/images/jugadores/@(f.nombre).svg" alt="@f.nombre">
+
+        <h2>@f.nombre</h2>
+
+        <p>Número: @f.numero</p>
+
+        <p>Cantidad: @f.cantidad</p>
+
+    </div>
+}
+
+</div>
+
+<br>
+
+<a class="boton" href='@Url.Action("Index","Home")'>
+    Volver
+</a>

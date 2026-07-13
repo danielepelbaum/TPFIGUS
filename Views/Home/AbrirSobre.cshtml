@@ -1,0 +1,40 @@
+@using TPFIGUS.Models
+
+@{
+    ViewData["Title"] = "Abrir Sobre";
+}
+
+<h1>¡Abriste un sobre!</h1>
+
+<div class="contenedorFiguritas">
+
+@foreach(Jugador j in ViewBag.Sobre)
+{
+    <div class="figurita">
+
+        <img src="/images/jugadores/@(j.nombre.ToLower()).svg" alt="@j.nombre">
+
+        <h2>@j.nombre</h2>
+
+        <p>Número: @j.numero</p>
+
+        <p>Posición: @j.posicion</p>
+
+    </div>
+}
+
+</div>
+
+<form action='@Url.Action("ConfirmarSobre","Home")' method="post">
+
+    <button type="submit">
+        Confirmar Sobre
+    </button>
+
+</form>
+
+<br>
+
+<a class="boton" href='@Url.Action("Index","Home")'>
+    Volver
+</a>

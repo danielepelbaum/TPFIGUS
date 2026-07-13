@@ -1,0 +1,39 @@
+@using TPFIGUS.Models
+
+@{
+    ViewData["Title"] = "Álbum";
+
+    List<Figurita> album = ViewBag.Album;
+    string seleccionActual = "";
+}
+
+<h1>Mi Álbum</h1>
+
+@foreach (Figurita f in album)
+{
+    if (seleccionActual != f.seleccion)
+    {
+        seleccionActual = f.seleccion;
+
+        <h2 class="tituloSeleccion">@seleccionActual</h2>
+        <hr />
+    }
+
+    <div class="figurita">
+
+        <img src="/images/jugadores/@(f.nombre).svg" alt="@f.nombre">
+
+        <h2>@f.nombre</h2>
+
+        <p>Número: @f.numero</p>
+
+        <p>Cantidad: @f.cantidad</p>
+
+    </div>
+}
+
+<br>
+
+<a class="boton" href='@Url.Action("Index","Home")'>
+    Volver
+</a>

@@ -2,7 +2,25 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1>Álbum Virtual Mundial 2026</h1>
+
+<p>Abrí sobres de figuritas, completá tu colección y descubrí cuáles te faltan para terminar el álbum.</p>
+<div class="menu">
+
+    <a class="boton" href='@Url.Action("AbrirSobre","Home")'>
+        Abrir Sobre
+    </a>
+
+    <a class="boton" href='@Url.Action("Album","Home")'>
+        Ver Álbum
+    </a>
+
+    <a class="boton" href='@Url.Action("Repetidas","Home")'>
+        Repetidas
+    </a>
+
 </div>
